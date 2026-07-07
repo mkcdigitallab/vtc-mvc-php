@@ -1,6 +1,6 @@
-# VTC Express — Application Console MVC (PHP)
+# VTC  — Application de réservation VTC
 
-Application console (terminal) en architecture MVC pour un système de réservation VTC.
+Application  pour un système de réservation VTC.
 
 ## Structure
 
