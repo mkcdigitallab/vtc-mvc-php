@@ -1,0 +1,34 @@
+@startuml Sequence_AccepterCourse
+actor Chauffeur
+participant "Application" as UI
+participant "Système" as Sys
+database "Base de données" as BDD
+participant "Système de\nNotification" as Notif
+actor Passager
+
+Chauffeur -> UI : Recevoir notification de course
+activate UI
+Chauffeur -> UI : Accepter la course
+UI -> Sys : Demander acceptation
+activate Sys
+Sys -> BDD : Vérifier disponibilité\n(statut "En recherche")
+activate BDD
+BDD --> Sys : Course disponible
+deactivate BDD
+alt Course toujours disponible
+    Sys -> BDD : Associer chauffeur\n(statut "Chauffeur en route")
+    activate BDD
+    BDD --> Sys : Confirmation
+    deactivate BDD
+    Sys -> Notif : Envoyer notification au passager
+    activate Notif
+    Notif -> Passager : Coordonnées chauffeur + véhicule
+    deactivate Notif
+    Sys --> UI : Course assignée
+else Course déjà prise
+    Sys --> UI : Erreur - course indisponible
+end
+UI --> Chauffeur : Afficher résultat
+deactivate Sys
+deactivate UI
+@enduml

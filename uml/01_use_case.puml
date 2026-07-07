@@ -1,0 +1,56 @@
+@startuml UseCase_VTC
+left to right direction
+skinparam packageStyle rectangle
+
+actor Utilisateur
+actor Passager
+actor Chauffeur
+actor "Système Bancaire" as Banque
+actor "Système GPS/\nCartographie" as GPS
+
+Utilisateur <|-- Passager
+Utilisateur <|-- Chauffeur
+
+rectangle "Système de Réservation VTC" {
+    usecase "S'authentifier" as UC0
+    usecase "Commander une course" as UC1
+    usecase "Estimer le prix" as UC2
+    usecase "Payer une course" as UC3
+    usecase "Évaluer un chauffeur" as UC4
+    usecase "Consulter historique\ndes trajets" as UC5
+    usecase "Accepter une course" as UC6
+    usecase "Démarrer une course" as UC7
+    usecase "Terminer une course" as UC8
+    usecase "Consulter récapitulatif\ndes gains" as UC9
+    usecase "Notifier\n(Passager/Chauffeur)" as UC10
+}
+
+Passager --> UC0
+Passager --> UC1
+Passager --> UC3
+Passager --> UC4
+Passager --> UC5
+
+Chauffeur --> UC0
+Chauffeur --> UC6
+Chauffeur --> UC7
+Chauffeur --> UC8
+Chauffeur --> UC9
+
+UC1 ..> UC0 : <<include>>
+UC3 ..> UC0 : <<include>>
+UC6 ..> UC0 : <<include>>
+UC5 ..> UC0 : <<include>>
+
+UC1 ..> UC2 : <<include>>
+UC2 ..> GPS
+
+UC1 ..> UC10 : <<include>>
+UC6 ..> UC10 : <<include>>
+
+UC8 ..> UC3 : <<include>>
+UC3 ..> Banque
+
+UC4 ..> UC3 : <<extend>>
+
+@enduml

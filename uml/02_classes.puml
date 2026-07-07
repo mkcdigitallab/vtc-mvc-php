@@ -1,0 +1,53 @@
+@startuml Classes_Analyse_VTC
+
+class Passager {
+    nom
+    email
+    téléphone
+}
+
+class Chauffeur {
+    nom
+    véhicule
+    noteMoyenne
+}
+
+class Course {
+    adresseDépart
+    adresseArrivée
+    distance
+    prixEstimé
+    montantFinal
+    statut
+}
+
+class Paiement {
+    montant
+    date
+    statut
+}
+
+class Évaluation {
+    note
+    commentaire
+}
+
+class Notification {
+    type
+    contenu
+    dateEnvoi
+}
+
+Passager "1" -- "0..*" Course : commande >
+Chauffeur "0..1" -- "0..*" Course : effectue >
+Course "1" -- "0..1" Paiement : réglée par >
+Course "1" -- "0..1" Évaluation : évaluée par >
+Passager "1" -- "0..*" Notification : reçoit >
+Chauffeur "1" -- "0..*" Notification : reçoit >
+
+note right of Course
+  statut = "En recherche" | "Chauffeur en route" |
+  "En cours" | "Terminée"
+end note
+
+@enduml

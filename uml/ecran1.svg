@@ -1,0 +1,26 @@
+<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="600" height="800" fill="white"/>
+<text x="300" y="40" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="bold" fill="black">Écran 1 — Commander une course</text>
+
+<rect x="50" y="70" width="500" height="680" rx="24" fill="none" stroke="black" stroke-width="3"/>
+
+<rect x="80" y="120" width="440" height="60" rx="8" fill="none" stroke="black" stroke-width="2"/>
+<text x="100" y="157" font-size="20" font-family="sans-serif" fill="black">Adresse de départ</text>
+
+<rect x="80" y="200" width="440" height="60" rx="8" fill="none" stroke="black" stroke-width="2"/>
+<text x="100" y="237" font-size="20" font-family="sans-serif" fill="black">Adresse d'arrivée</text>
+
+<line x1="80" y1="290" x2="520" y2="290" stroke="black" stroke-width="2" stroke-dasharray="8,6"/>
+
+<text x="100" y="340" font-size="18" font-family="sans-serif" fill="black">Distance estimée : ______ km</text>
+<text x="100" y="380" font-size="18" font-family="sans-serif" fill="black">Prix estimé : ______ FCFA</text>
+
+<circle cx="100" cy="440" r="20" fill="none" stroke="black" stroke-width="2"/>
+<text x="100" y="447" text-anchor="middle" font-size="18" font-family="sans-serif" fill="black">i</text>
+<text x="135" y="435" font-size="16" font-family="sans-serif" fill="black">Chauffeurs à proximité</text>
+<text x="135" y="458" font-size="16" font-family="sans-serif" fill="black">notifiés automatiquement</text>
+
+<rect x="150" y="670" width="300" height="60" rx="30" fill="none" stroke="black" stroke-width="3"/>
+<text x="300" y="708" text-anchor="middle" font-size="20" font-family="sans-serif" fill="black">Valider la course</text>
+
+</svg>

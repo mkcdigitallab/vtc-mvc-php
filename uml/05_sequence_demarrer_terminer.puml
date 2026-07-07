@@ -1,0 +1,36 @@
+@startuml Sequence_DemarrerTerminerCourse
+actor Chauffeur
+participant "Application" as UI
+participant "Système" as Sys
+database "Base de données" as BDD
+
+Chauffeur -> UI : Signaler récupération du passager
+activate UI
+UI -> Sys : Démarrer la course
+activate Sys
+Sys -> BDD : Mettre à jour statut -> "En cours"
+activate BDD
+BDD --> Sys : Confirmation
+deactivate BDD
+Sys --> UI : Course démarrée
+deactivate Sys
+UI --> Chauffeur : Confirmation affichée
+deactivate UI
+
+... Trajet en cours ...
+
+Chauffeur -> UI : Signaler la fin de la course
+activate UI
+UI -> Sys : Terminer la course
+activate Sys
+Sys -> Sys : Calculer le montant définitif
+Sys -> BDD : Mettre à jour statut -> "Terminée"
+activate BDD
+BDD --> Sys : Confirmation
+deactivate BDD
+Sys -> Sys : Déclencher le processus\nde facturation (Scénario 4)
+Sys --> UI : Course terminée
+deactivate Sys
+UI --> Chauffeur : Confirmation affichée
+deactivate UI
+@enduml

@@ -1,0 +1,33 @@
+@startuml Sequence_CommanderCourse
+actor Passager
+participant "Application" as UI
+participant "Système" as Sys
+participant "Système GPS" as GPS
+database "Base de données" as BDD
+
+Passager -> UI : Saisir adresse de départ et destination
+activate UI
+UI -> Sys : Demander estimation
+activate Sys
+Sys -> GPS : Calculer distance
+activate GPS
+GPS --> Sys : Distance calculée
+deactivate GPS
+Sys -> Sys : Estimer le prix
+Sys --> UI : Afficher prix estimé
+UI --> Passager : Prix affiché
+deactivate Sys
+
+Passager -> UI : Valider la commande
+UI -> Sys : Confirmer la commande
+activate Sys
+Sys -> BDD : Enregistrer course (statut "En recherche")
+activate BDD
+BDD --> Sys : Confirmation
+deactivate BDD
+Sys -> Sys : Notifier les chauffeurs à proximité
+Sys --> UI : Course enregistrée
+deactivate Sys
+UI --> Passager : Confirmation affichée
+deactivate UI
+@enduml

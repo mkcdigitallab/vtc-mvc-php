@@ -1,0 +1,23 @@
+@startuml Sequence_PayerCourse
+participant "Système" as Sys
+participant "Système Bancaire" as Banque
+database "Base de données" as BDD
+actor Passager
+
+Sys -> Banque : Transmettre demande de prélèvement\n(montant définitif)
+activate Banque
+Banque -> Banque : Valider la transaction
+Banque --> Sys : Confirmation de paiement
+deactivate Banque
+alt Paiement validé
+    Sys -> BDD : Enregistrer paiement (statut "Validé")
+    activate BDD
+    BDD --> Sys : Confirmation
+    deactivate BDD
+    Sys -> Sys : Générer un reçu numérique
+    Sys -> Passager : Envoyer le reçu
+    Sys -> Passager : Inviter à évaluer le chauffeur
+else Paiement refusé
+    Sys -> Passager : Notifier échec de paiement
+end
+@enduml

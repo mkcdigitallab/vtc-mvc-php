@@ -1,0 +1,21 @@
+<svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="600" height="800" fill="white"/>
+<text x="300" y="40" text-anchor="middle" font-size="24" font-family="sans-serif" font-weight="bold" fill="black">Écran 3 — Démarrer / Terminer</text>
+
+<rect x="50" y="70" width="500" height="680" rx="24" fill="none" stroke="black" stroke-width="3"/>
+
+<rect x="130" y="110" width="340" height="240" rx="12" fill="none" stroke="black" stroke-width="2"/>
+<text x="300" y="240" text-anchor="middle" font-size="20" font-family="sans-serif" fill="black">Carte GPS</text>
+
+<rect x="80" y="380" width="440" height="50" rx="25" fill="none" stroke="black" stroke-width="2"/>
+<text x="300" y="412" text-anchor="middle" font-size="18" font-family="sans-serif" fill="black">Statut : En cours</text>
+
+<rect x="100" y="470" width="400" height="70" rx="35" fill="none" stroke="black" stroke-width="3"/>
+<text x="300" y="513" text-anchor="middle" font-size="20" font-family="sans-serif" fill="black">Démarrer la course</text>
+
+<rect x="100" y="560" width="400" height="70" rx="35" fill="none" stroke="black" stroke-width="3"/>
+<text x="300" y="603" text-anchor="middle" font-size="20" font-family="sans-serif" fill="black">Terminer la course</text>
+
+<text x="100" y="690" font-size="16" font-family="sans-serif" fill="black">Montant final calculé automatiquement</text>
+
+</svg>
